@@ -1,0 +1,428 @@
+.logo-img {
+    width: 100px;
+    height: auto;
+    display: block;
+    margin-right: 15px; /* Esto separará un poco el logo del texto "Educación ambiental..." */
+}
+/* ==========================================================================
+   Reset y Variables Base
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --brand-dark-blue: #004170;  /* Azul oscuro para el logo Continental */
+    --brand-blue: #005a9c;       /* Azul medio para textos y enlaces */
+    --text-primary: #121212;     
+    --text-secondary: #4f5b67;   
+    --bg-color: #f4f6f9;         
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    --font-serif: Georgia, 'Times New Roman', Times, serif;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    background-color: var(--bg-color);
+}
+
+a {
+    color: var(--brand-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Header / Cabecera (Ajustada para Continental)
+   ========================================================================== */
+.site-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-title {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Reducido un poco para acercar la línea al logo */
+}
+
+.logo {
+    color: var(--brand-dark-blue);
+    font-weight: 900; /* Letra más gruesa para que se vea como la imagen */
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+}
+
+.header-title {
+    color: var(--brand-blue);
+    font-size: 1rem;
+    font-weight: 400;
+    border-left: 1px solid #dcdcdc; /* Línea separadora más sutil */
+    padding-left: 15px;
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .header-title {
+        display: block;
+    }
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-btn, .nav-btn {
+    background: none;
+    border: none;
+    color: var(--brand-dark-blue);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+}
+
+.nav-btn {
+    font-weight: 500;
+    color: var(--brand-blue);
+}
+
+/* ==========================================================================
+   Layout Principal y Barra Lateral
+   ========================================================================== */
+.main-content {
+    padding: 40px 20px;
+}
+
+.layout-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    gap: 40px;
+    position: relative;
+    align-items: flex-start;
+}
+
+.social-share {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: var(--brand-dark-blue);
+    padding: 20px 12px;
+    border-radius: 40px; 
+    position: sticky;
+    top: 100px; 
+}
+
+.social-icon {
+    color: #ffffff;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    font-weight: normal;
+}
+
+.social-icon:hover {
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.social-icon.text-icon {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   Contenido del Artículo
+   ========================================================================== */
+.article-content {
+    flex: 1;
+    max-width: 750px; 
+}
+
+.breadcrumbs {
+    font-size: 0.85rem;
+    color: var(--brand-dark-blue);
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.breadcrumbs .separator {
+    font-size: 0.6rem;
+    margin: 0 10px;
+    font-weight: normal;
+}
+
+.breadcrumbs .date {
+    color: #888;
+    font-weight: 400;
+    margin-left: 5px;
+}
+
+.article-title {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    color: var(--brand-dark-blue);
+    line-height: 1.15;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+}
+
+.article-lead {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.article-hero {
+    margin-bottom: 40px;
+    border-radius: 12px;
+    overflow: hidden; 
+}
+
+.article-hero img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.article-meta {
+    margin-bottom: 30px;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.author-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.author-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.author-name {
+    font-weight: 700;
+    color: var(--brand-blue);
+    font-size: 1.05rem;
+}
+
+.author-role {
+    color: var(--brand-blue);
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+.audio-player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--brand-dark-blue);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+    cursor: pointer;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 25px;
+}
+
+.audio-player i {
+    font-size: 1.2rem;
+}
+
+.article-body p {
+    font-size: 1.15rem;
+    color: var(--brand-dark-blue);
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 800px) {
+    .layout-wrapper {
+        flex-direction: column;
+    }
+
+    .social-share {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .article-title {
+        font-size: 2.2rem;
+    }
+}
+
+/* ==========================================================================
+   Estilos unificados para la página de Videos (Continental)
+   ========================================================================== */
+
+/* 1. Contenedor principal centrado */
+.video-list-container-light {
+    width: 100%;
+    max-width: 700px;        /* Ancho definido para que luzca centrado */
+    margin: 40px auto;       /* El 'auto' centra el contenedor en la pantalla */
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.video-item-light {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.video-item-light:last-child {
+    border-bottom: none;
+}
+
+/* Miniatura */
+.video-thumb-light {
+    position: relative;
+    width: 200px;
+    height: 112px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f4f6f9;
+}
+
+.video-thumb-light img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.video-thumb-light:hover img {
+    transform: scale(1.05);
+}
+
+/* Icono de Play */
+.play-icon-light {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 65, 112, 0.8);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    padding-left: 4px;
+}
+
+.duration-light {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 0.75rem;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* Información y descripción */
+.video-info-light {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.video-title-light {
+    color: var(--brand-dark-blue);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1.3;
+}
+
+.video-title-light:hover {
+    color: var(--brand-blue);
+    text-decoration: underline;
+}
+
+/* Nueva clase para la descripción */
+.video-desc-light {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 8px 0;      /* Espacio entre título y descripción */
+    line-height: 1.4;
+}
+
+.video-meta-light {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.video-date-light {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .video-item-light {
+        flex-direction: column;
+    }
+    .video-thumb-light {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+    }
+    .video-list-container-light {
+        padding: 15px;
+    }
+}
